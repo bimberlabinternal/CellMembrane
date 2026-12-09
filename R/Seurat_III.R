@@ -434,7 +434,7 @@ FilterRawCounts <- function(seuratObj, nCount_RNA.high = 20000, nCount_RNA.low =
 
   if (! nCountField %in% names(seuratObj@meta.data) || ! nFeatureField %in% names(seuratObj@meta.data)) {
     print('Calculating nCount/nFeature fields')
-    counts_mat <- Seurat::LayerData(seuratObj, assay = assayName, layer = "counts")
+    counts_mat <- Seurat::GetAssayData(seuratObj, assay = assayName, layer = "counts")
     seuratObj[[nCountField]] <- Matrix::colSums(counts_mat)
     seuratObj[[nFeatureField]] <- Matrix::colSums(counts_mat > 0)
     rm(counts_mat)
