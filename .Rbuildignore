@@ -2,6 +2,7 @@
 ^\.Rproj\.user$
 ^\.git*
 ^\.idea*
+^\.venv*
 ^CellMembrane.iml$
 ^CellMembrane.*\.tar\.gz$
 ^CellMembrane.*\.zip$
