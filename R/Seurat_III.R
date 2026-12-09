@@ -432,7 +432,7 @@ FilterRawCounts <- function(seuratObj, nCount_RNA.high = 20000, nCount_RNA.low =
     }
   }
 
-  if (! nCountField %in% names(seuratObj) || ! nFeatureField %in% names(seuratObj)) {
+  if (! nCountField %in% names(seuratObj@meta.data) || ! nFeatureField %in% names(seuratObj@meta.data)) {
     print('Calculating nCount/nFeature fields')
     counts_mat <- Seurat::LayerData(seuratObj, assay = assayName, layer = "counts")
     seuratObj[[nCountField]] <- Matrix::colSums(counts_mat)
@@ -754,7 +754,7 @@ Find_Markers <- function(seuratObj, identFields, outFile = NULL, testsToUse = c(
   }
 
   seuratObj.markers <- NULL
-  fieldsToUse <- c()
+  fieldsToUse <- NULL
   for (fieldName in identFields) {
     # Allow resolution to be passed directly:
     if (!(fieldName %in% names(seuratObj@meta.data))) {
@@ -925,13 +925,13 @@ Find_Markers <- function(seuratObj, identFields, outFile = NULL, testsToUse = c(
 
       print(DimPlot(object = seuratObj))
 
+      allGenes <- NULL
       for (fieldName in fieldsToUse) {
         toPlot <- toWrite[toWrite$groupField == fieldName,]
         if (nrow(toPlot) == 0) {
           next
         }
 
-        allGenes <- NULL
         if (!doPairwise) {
           print(ggplot(toPlot, aes(x = pct.1, y = pct.2, size = avg_logFC, color = cluster)) +
                   geom_point(alpha = 0.5) +
@@ -970,7 +970,7 @@ Find_Markers <- function(seuratObj, identFields, outFile = NULL, testsToUse = c(
       }
 
       #Note: return the datatable, so it will be printed correctly by Rmarkdown::render()
-      return(DT::datatable(topGene,
+      return(DT::datatable(allGenes,
         caption = paste0('Top DE Genes', ifelse(is.null(datasetName), yes = '', no = paste0(': ', datasetName))),
         filter = 'none',
         escape = FALSE,
@@ -1095,9 +1095,7 @@ Find_Markers <- function(seuratObj, identFields, outFile = NULL, testsToUse = c(
     u <- (((px - x1) * (x2 - x1)) + ((py - y1) * (y2 - y1)))
     u <- u / (lineMag * lineMag)
 
-    ans <- c()
-    ix <- 0
-    iy <- 0
+    ans <- NULL
     for (i in seq_along(u)) {
       if (u[i] < 0.00001 || u[i] > 1) {
         print('closest point does not fall within the line segment, take the shorter distance to an endpoint')
