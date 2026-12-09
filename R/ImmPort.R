@@ -256,7 +256,7 @@ PermutationTestForImmPortPathwayOccurrences <- function(geneSet, nPermutations =
     ObservedCount = observed_vec,
     MeanNullCount = round(rowMeans(null_counts), 3),
     PValue       = p_values,
-    PValueAdj    = p.adjust(p_values, method = pAdjustMethod),
+    PValueAdj    = stats::p.adjust(p_values, method = pAdjustMethod),
     stringsAsFactors = FALSE
   )
 
