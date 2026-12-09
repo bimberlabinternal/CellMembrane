@@ -432,6 +432,14 @@ FilterRawCounts <- function(seuratObj, nCount_RNA.high = 20000, nCount_RNA.low =
     }
   }
 
+  if (! nCountField %in% names(seuratObj) || ! nFeatureField %in% names(seuratObj)) {
+    print('Calculating nCount/nFeature fields')
+    counts_mat <- Seurat::LayerData(seuratObj, assay = assayName, layer = "counts")
+    seuratObj[[nCountField]] <- Matrix::colSums(counts_mat)
+    seuratObj[[nFeatureField]] <- Matrix::colSums(counts_mat > 0)
+    rm(counts_mat)
+  }
+
 	P1 <- FeatureScatter(object = seuratObj, feature1 = nCountField, feature2 = nFeatureField)
 	P1 <- P1 + geom_vline(aes(xintercept=nCount_RNA.low), color="blue", linetype="dashed", linewidth=1)
 	P1 <- P1 + geom_vline(aes(xintercept=nCount_RNA.high), color="blue", linetype="dashed", linewidth=1)
