@@ -348,7 +348,7 @@ CalculateClusterEnrichmentOmnibus <- function(seuratObj,
       enrichmentDataFrame <- rbind(enrichmentDataFrame, data.frame(clusterField = cluster, Cluster_pValue = pValue))
     }
     #adjust p values
-    enrichmentDataFrame$Cluster_p_adj <- p.adjust(enrichmentDataFrame$Cluster_pValue, n = nrow(enrichmentDataFrame))
+    enrichmentDataFrame$Cluster_p_adj <- stats::p.adjust(enrichmentDataFrame$Cluster_pValue, n = nrow(enrichmentDataFrame))
     #if specified, a post hoc test will be performed on each significant cluster from the Kruskal-Wallis test.
     if (postHocTest) { 
       for (cluster in unique(clusterProportionsDataFrame[[clusterField]])) { 
@@ -405,7 +405,7 @@ CalculateClusterEnrichmentOmnibus <- function(seuratObj,
         enrichmentDataFrame <- rbind(enrichmentDataFrame, data.frame(clusterField = cluster, Cluster_pValue = pValue))
       }
       #adjust p values
-      enrichmentDataFrame$Cluster_p_adj <- p.adjust(enrichmentDataFrame$Cluster_pValue, n = nrow(enrichmentDataFrame))
+      enrichmentDataFrame$Cluster_p_adj <- stats::p.adjust(enrichmentDataFrame$Cluster_pValue, n = nrow(enrichmentDataFrame))
     } else {
       message("Two treatment groups found and unpaired data was either specified or inferred. Wilcoxon rank sum test will be performed.")
       #perform Wilcoxon rank sum test for each cluster 
@@ -427,7 +427,7 @@ CalculateClusterEnrichmentOmnibus <- function(seuratObj,
         enrichmentDataFrame <- rbind(enrichmentDataFrame, data.frame(clusterField = cluster, Cluster_pValue = pValue))
       }
       #adjust p values
-      enrichmentDataFrame$Cluster_p_adj <- p.adjust(enrichmentDataFrame$Cluster_pValue, n = nrow(enrichmentDataFrame))
+      enrichmentDataFrame$Cluster_p_adj <- stats::p.adjust(enrichmentDataFrame$Cluster_pValue, n = nrow(enrichmentDataFrame))
     }
   }
   #add cell barcodes to metadata if they aren't present
@@ -703,7 +703,7 @@ CalculateClusterEnrichmentPairwise <- function(seuratObj,
   }
   
   #adjust p values
-  results$p.adj <- p.adjust(results$pValue, method = pvalueAdjustmentMethod)
+  results$p.adj <- stats::p.adjust(results$pValue, method = pvalueAdjustmentMethod)
   
   #construct volcano plot
   volcano_plot <- results %>% 

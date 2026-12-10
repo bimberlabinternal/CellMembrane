@@ -87,8 +87,6 @@ Imports:
     colorspace, 
     forcats,
     presto,
-    decoupleR,
-    OmnipathR,
     glmGamPoi,
     scater,
     NBZIMM, 
@@ -115,7 +113,6 @@ BugReports: https://github.com/BimberLabInternal/CellMembrane/issues
 Remotes:
     niaid/dsb,
     bimberlab/RIRA,
-    saezlab/OmnipathR@devel,
     drisso/RUVSeq,
     carmonalab/UCell,
     davidcsterratt/geometry/pkg,
@@ -146,7 +143,6 @@ Collate:
     'Spatial.R'
     'StarCAT.R'
     'data.R'
-    'decoupleR.R'
     'escape.R'
     'sctour.R'
 VignetteBuilder: knitr
