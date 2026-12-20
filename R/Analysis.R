@@ -1028,7 +1028,21 @@ ClusteredDotPlot <- function(seuratObj,
                                                static_args = staticHeatmapArguments)
   
   suppressMessages(comp_heatmap <- do.call(ComplexHeatmap::Heatmap, heatmapArgs))
-  print(comp_heatmap)
+
+  pct_breaks <- c(25, 50, 75, 100) # Adjust to match your pct scale (e.g., 0-100 vs 0-1)
+  comp_heatmap <- ggplotify::as.ggplot(grid::grid.grabExpr(ComplexHeatmap::draw(
+    comp_heatmap,
+    heatmap_legend_list = list(ComplexHeatmap::Legend(
+      title = "Percent\nExpressed",
+      labels = paste0(pct_breaks, "%"),
+      type = "points",
+      pch = 21, # Circle with border and fill, matching grid.circle()
+      size = grid::unit(2 * sqrt(pct_breaks) / dotSizeScaleFactor, "cm"),
+      legend_gp = grid::gpar(col = "black", fill = "grey80"),
+      background = "transparent"
+    ))
+  )))
+
   return(comp_heatmap)
 }
 
